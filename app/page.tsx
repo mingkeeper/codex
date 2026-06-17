@@ -437,13 +437,12 @@ export default function Home() {
               建议提前预约，减少宠物在店等待。到店前可先拍照发送皮毛状态，方便护理师预留时长。
             </SectionHeader>
 
-            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(290px,0.52fr)]">
-              <StoreMap />
-              <aside className="rounded-lg border border-[#e7d9ca] bg-white p-6">
-                <h3 className="mb-[18px] text-2xl font-black text-[#26302f]">
+            <div className="grid grid-cols-[minmax(128px,0.48fr)_minmax(0,1fr)] items-stretch gap-3 sm:grid-cols-[minmax(240px,0.5fr)_minmax(0,1fr)] sm:gap-5 lg:gap-6 lg:grid-cols-[minmax(310px,0.52fr)_minmax(0,1fr)]">
+              <aside className="flex h-full flex-col rounded-lg border border-[#e7d9ca] bg-white p-3 sm:p-6">
+                <h3 className="mb-3 text-base leading-tight font-black text-[#26302f] sm:mb-[18px] sm:text-2xl">
                   毛球研究所 Pet Spa
                 </h3>
-                <dl className="grid gap-4">
+                <dl className="grid flex-1 content-start gap-3 sm:gap-4">
                   {[
                     ["地址", "上海市宜川路街道陕西北路 1620 号"],
                     ["营业时间", "周二至周日 10:00-20:00"],
@@ -454,10 +453,10 @@ export default function Home() {
                     ]
                   ].map(([term, detail]) => (
                     <div className="grid gap-0.5" key={term}>
-                      <dt className="text-[13px] font-black text-[#66716e]">
+                      <dt className="text-[11px] font-black text-[#66716e] sm:text-[13px]">
                         {term}
                       </dt>
-                      <dd className="m-0 [overflow-wrap:anywhere] font-extrabold text-[#26302f]">
+                      <dd className="m-0 [overflow-wrap:anywhere] text-[12px] leading-snug font-extrabold text-[#26302f] sm:text-base sm:leading-normal">
                         {term === "电话" ? (
                           <a href="tel:400-618-0928">{detail}</a>
                         ) : (
@@ -468,6 +467,7 @@ export default function Home() {
                   ))}
                 </dl>
               </aside>
+              <StoreMap />
             </div>
           </div>
         </section>

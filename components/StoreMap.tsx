@@ -20,12 +20,13 @@ export function StoreMap() {
 
   return (
     <div
-      className="relative min-h-[386px] overflow-hidden rounded-lg border border-[#b9d4ce] bg-[#fbf5ea] shadow-[0_14px_34px_rgba(61,76,72,0.08)]"
+      className="relative min-h-[320px] overflow-hidden rounded-lg border border-[#b9d4ce] bg-[#fbf5ea] shadow-[0_14px_34px_rgba(61,76,72,0.08)] sm:min-h-[386px]"
       role="img"
       aria-label="毛球研究所位于上海市宜川路街道陕西北路1620号，靠近长寿健康主题公园北侧。"
     >
       <svg
-        className="h-full min-h-[386px] w-full"
+        className="h-full min-h-[320px] w-full sm:min-h-[386px]"
+        preserveAspectRatio="xMidYMid slice"
         viewBox="0 0 920 440"
         aria-hidden="true"
         focusable="false"
