@@ -3,6 +3,11 @@ export const petTypeOptions = [
   { value: "cat", label: "猫咪" }
 ] as const;
 
+export const petBreedOptions = {
+  dog: ["泰迪", "比熊", "柯基", "柴犬", "金毛", "拉布拉多", "边牧", "博美"],
+  cat: ["英短", "美短", "布偶", "暹罗", "缅因", "橘猫", "狸花猫", "波斯猫"]
+} as const;
+
 export const weightOptions = [
   { value: "small", label: "10kg 以下", extra: 0 },
   { value: "medium", label: "10-25kg", extra: 70 },
@@ -32,6 +37,7 @@ export type BookingRequest = {
   petName?: string;
   phone: string;
   petType: PetType;
+  petBreed?: string;
   weight: WeightRange;
   service: ServiceType;
   date: string;

@@ -5,6 +5,7 @@ import { FormEvent, useMemo, useState } from "react";
 import {
   calculateEstimate,
   formatPrice,
+  petBreedOptions,
   petTypeOptions,
   serviceOptions,
   timeOptions,
@@ -19,6 +20,7 @@ const initialFormState: FormState = {
   petName: "",
   phone: "",
   petType: "dog",
+  petBreed: "",
   weight: "small",
   service: "puppy",
   date: "",
@@ -51,6 +53,10 @@ export function BookingForm() {
 
   function updateField<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((current) => ({ ...current, [key]: value }));
+  }
+
+  function updatePetType(value: FormState["petType"]) {
+    setForm((current) => ({ ...current, petType: value, petBreed: "" }));
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -130,7 +136,7 @@ export function BookingForm() {
             name="petType"
             value={form.petType}
             onChange={(event) =>
-              updateField("petType", event.target.value as FormState["petType"])
+              updatePetType(event.target.value as FormState["petType"])
             }
           >
             {petTypeOptions.map((option) => (
@@ -139,6 +145,27 @@ export function BookingForm() {
               </option>
             ))}
           </select>
+        </div>
+
+        <div className="grid gap-1.5">
+          <label className="text-sm font-black text-[#374541]" htmlFor="petBreed">
+            宠物品种
+          </label>
+          <input
+            className="min-h-11 rounded-lg border border-[#d9cbbc] bg-[#fffdf9] px-3 py-2.5 text-[#26302f] outline-none focus:border-[#2d8c7e] focus:shadow-[0_0_0_3px_rgba(45,140,126,0.14)]"
+            id="petBreed"
+            name="petBreed"
+            list="petBreedOptions"
+            autoComplete="off"
+            placeholder={form.petType === "dog" ? "例如：比熊" : "例如：布偶"}
+            value={form.petBreed}
+            onChange={(event) => updateField("petBreed", event.target.value)}
+          />
+          <datalist id="petBreedOptions">
+            {petBreedOptions[form.petType].map((breed) => (
+              <option key={breed} value={breed} />
+            ))}
+          </datalist>
         </div>
 
         <div className="grid gap-1.5">

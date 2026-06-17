@@ -35,6 +35,7 @@ export async function POST(request: Request) {
   const phone = textField(body.phone);
   const date = textField(body.date);
   const petName = textField(body.petName);
+  const petBreed = textField(body.petBreed);
 
   if (!phone) {
     return badRequest("请填写联系电话。", "phone");
@@ -68,6 +69,7 @@ export async function POST(request: Request) {
   const estimateText = formatPrice(estimate);
   const serviceLabel = getServiceLabel(body.service);
   const displayName = petName || "小朋友";
+  const breedText = petBreed ? `（${petBreed}）` : "";
   const bookingId = `booking_${Date.now()}_${crypto.randomUUID().slice(0, 8)}`;
 
   const response: BookingSuccess = {
@@ -75,7 +77,7 @@ export async function POST(request: Request) {
     bookingId,
     estimate,
     estimateText,
-    message: `已生成预约意向：${displayName}的${serviceLabel}，预估 ${estimateText} 起。门店顾问会尽快联系确认。`
+    message: `已生成预约意向：${displayName}${breedText}的${serviceLabel}，预估 ${estimateText} 起。门店顾问会尽快联系确认。`
   };
 
   return NextResponse.json(response, { status: 201 });
