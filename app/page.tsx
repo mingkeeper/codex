@@ -97,17 +97,52 @@ const steps = [
 const reviews = [
   {
     text: "家里的比熊以前一吹风就发抖，这次护理师一直分段安抚，回家蓬松又没有香精味。",
-    name: "豆豆家长"
+    name: "豆豆家长",
+    pet: "比熊 · 标准香波浴"
   },
   {
     text: "长毛猫打结处理得很细，没有直接推光，还教了我们每天怎么梳，挺专业。",
-    name: "奶盖家长"
+    name: "奶盖家长",
+    pet: "布偶猫 · 皮毛调理"
   },
   {
     text: "店里味道很干净，洗完会发护理记录。价格提前说清楚，这点很加分。",
-    name: "可乐家长"
+    name: "可乐家长",
+    pet: "柯基 · 标准洗护"
+  },
+  {
+    text: "我家小狗第一次到店很紧张，护理师没有急着开洗，先陪它闻环境，最后状态比想象中稳定很多。",
+    name: "栗子家长",
+    pet: "幼犬 · 适应洗护"
+  },
+  {
+    text: "换季掉毛最严重的时候来做护理，回家后沙发上的浮毛明显少了，梳理建议也很实用。",
+    name: "团团家长",
+    pet: "柴犬 · 换季调理"
+  },
+  {
+    text: "修剪不是一刀切成模板，会先问平时好不好打理。脸型留得自然，脚底也清爽。",
+    name: "花卷家长",
+    pet: "贵宾 · 造型修剪"
+  },
+  {
+    text: "猫咪洗护安排在独立时段，吹风声音控制得很低。接回家没有躲起来，说明过程真的温和。",
+    name: "乌梅家长",
+    pet: "英短 · 安抚洗护"
+  },
+  {
+    text: "每次都会检查耳朵和脚垫，发现小问题会提醒我们观察，不只是把毛洗干净。",
+    name: "毛毛家长",
+    pet: "雪纳瑞 · 全身护理"
+  },
+  {
+    text: "预约沟通很顺，进店前就知道大概时长和费用。忙的时候也没有让宠物一直等。",
+    name: "啵啵家长",
+    pet: "边牧 · 深层洗护"
   }
 ];
+
+const reviewLoop = [...reviews, ...reviews];
 
 const trustItems = [
   ["4.9/5", "顾客洗护评分"],
@@ -369,21 +404,36 @@ export default function Home() {
               口碑来自附近社区的日常复购，尤其是胆小犬、长毛猫和换季掉毛家庭。
             </SectionHeader>
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              {reviews.map((review) => (
-                <article
-                  className="rounded-lg border border-[#e7d9ca] bg-white p-[22px]"
-                  key={review.name}
-                >
-                  <p className="mb-[18px] text-[#3c4845]">{review.text}</p>
-                  <div className="flex items-center justify-between gap-4 text-sm font-extrabold text-[#66716e]">
-                    <span>{review.name}</span>
-                    <span className="whitespace-nowrap text-[#e9b45e]">
-                      ★★★★★
-                    </span>
-                  </div>
-                </article>
-              ))}
+            <div
+              className="review-carousel overflow-hidden"
+              aria-label="客户评价轮播"
+            >
+              <div className="review-track flex w-max gap-4">
+                {reviewLoop.map((review, index) => (
+                  <article
+                    className="flex min-h-[238px] w-[min(82vw,350px)] flex-col rounded-lg border border-[#e7d9ca] bg-white p-[22px] shadow-[0_12px_28px_rgba(55,44,34,0.07)] sm:w-[360px]"
+                    key={`${review.name}-${index}`}
+                  >
+                    <div className="mb-4 flex items-center justify-between gap-4">
+                      <span className="rounded-lg bg-[#edf7f4] px-2.5 py-1.5 text-xs font-black text-[#2d8c7e]">
+                        {review.pet}
+                      </span>
+                      <span
+                        className="whitespace-nowrap text-sm text-[#e9b45e]"
+                        aria-label="五星评价"
+                      >
+                        ★★★★★
+                      </span>
+                    </div>
+                    <p className="mb-[22px] text-[15px] text-[#3c4845]">
+                      “{review.text}”
+                    </p>
+                    <div className="mt-auto border-t border-[#e7d9ca] pt-4 text-sm font-extrabold text-[#66716e]">
+                      {review.name}
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>

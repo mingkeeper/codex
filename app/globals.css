@@ -53,8 +53,80 @@ textarea {
   font: inherit;
 }
 
+.review-carousel {
+  --edge-color: #edf7f4;
+  position: relative;
+  margin-inline: calc(50% - 50vw);
+  padding-block: 6px;
+}
+
+.review-carousel::before,
+.review-carousel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  width: min(14vw, 150px);
+  height: 100%;
+  pointer-events: none;
+}
+
+.review-carousel::before {
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    var(--edge-color) 0%,
+    rgb(237 247 244 / 0) 100%
+  );
+}
+
+.review-carousel::after {
+  right: 0;
+  background: linear-gradient(
+    270deg,
+    var(--edge-color) 0%,
+    rgb(237 247 244 / 0) 100%
+  );
+}
+
+.review-track {
+  animation: review-scroll 42s linear infinite;
+  padding-inline: max(1rem, calc((100vw - 1180px) / 2 + 1.25rem));
+}
+
+.review-carousel:hover .review-track,
+.review-carousel:focus-within .review-track {
+  animation-play-state: paused;
+}
+
+@keyframes review-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .review-carousel {
+    margin-inline: 0;
+    overflow-x: auto;
+    padding-bottom: 12px;
+  }
+
+  .review-carousel::before,
+  .review-carousel::after {
+    display: none;
+  }
+
+  .review-track {
+    animation: none;
+    padding-inline: 0;
   }
 }
