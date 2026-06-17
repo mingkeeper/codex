@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #26302f;
+  --muted: #66716e;
+  --cream: #fff8ef;
+  --paper: #ffffff;
+  --mint: #8fd5ca;
+  --mint-deep: #2d8c7e;
+  --coral: #eb826e;
+  --gold: #e9b45e;
+  --sky: #7ea5d8;
+  --sage: #6aa27d;
+  --line: #e7d9ca;
+}
+
+* {
+  box-sizing: border-box;
+  letter-spacing: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+img,
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
